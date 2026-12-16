@@ -4,6 +4,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+import os
+import json
+
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 
@@ -20,6 +23,7 @@ from googleapiclient.discovery import build
 BASE_DIR = Path(__file__).resolve().parent
 
 CREDENTIALS_FILE = BASE_DIR / "credentials.json"
+GMAIL_CREDENTIALS_JSON = os.getenv("GMAIL_CREDENTIALS_JSON")
 TOKEN_FILE = BASE_DIR / "token.json"
 EXCEL_FILE = BASE_DIR / "gmail_emails.xlsx"
 CHECKPOINT_FILE = BASE_DIR / "last_check.txt"
@@ -47,36 +51,51 @@ status = {
 # GMAIL CONNECTION
 # --------------------------------------------------
 
+
+
 def connect_gmail():
 
     credentials = None
+    gmail_token_json = os.getenv("GMAIL_TOKEN_JSON")
 
-    if TOKEN_FILE.exists():
+    # Render: load Gmail authorization from environment variable
+    if gmail_token_json:
+        token_data = json.loads(gmail_token_json)
+        credentials = Credentials.from_authorized_user_info(
+            token_data, SCOPES
+        )
+
+    # Local setup: load token from file
+    elif TOKEN_FILE.exists():
         credentials = Credentials.from_authorized_user_file(
             str(TOKEN_FILE), SCOPES
         )
 
-    if not credentials or not credentials.valid:
+    if credentials and not credentials.valid:
 
-        if credentials and credentials.expired and credentials.refresh_token:
+        if credentials.expired and credentials.refresh_token:
             credentials.refresh(Request())
-
         else:
-            if not CREDENTIALS_FILE.exists():
-                raise FileNotFoundError(
-                    f"Gmail credentials not found: {CREDENTIALS_FILE}"
-                )
-
-            flow = InstalledAppFlow.from_client_secrets_file(
-                str(CREDENTIALS_FILE), SCOPES
+            raise RuntimeError(
+                "Gmail authorization expired. Reauthorize Gmail locally."
             )
 
-            credentials = flow.run_local_server(port=0)
+    if not credentials:
+        if not CREDENTIALS_FILE.exists():
+            raise FileNotFoundError(
+                f"Gmail credentials not found: {CREDENTIALS_FILE}"
+            )
 
-        TOKEN_FILE.write_text(credentials.to_json(), encoding="utf-8")
+        flow = InstalledAppFlow.from_client_secrets_file(
+            str(CREDENTIALS_FILE), SCOPES
+        )
+        credentials = flow.run_local_server(port=0)
+
+    TOKEN_FILE.write_text(
+        credentials.to_json(), encoding="utf-8"
+    )
 
     return build("gmail", "v1", credentials=credentials)
-
 
 # --------------------------------------------------
 # EMAIL EXTRACTION AND EXCEL GENERATION
