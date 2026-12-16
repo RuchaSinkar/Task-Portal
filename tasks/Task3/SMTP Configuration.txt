@@ -1,0 +1,140 @@
+SMTP Configuration and Email Automation Using Python
+
+1. Objective of the SMTP Implementation
+
+1.1 Introduction
+The objective of this implementation is to develop a Python-based email automation system using Simple Mail Transfer Protocol.
+SMTP is an application-layer communication protocol used to transfer emails between email clients and mail servers.
+Instead of manually composing and sending emails through Gmail, Python can communicate with an SMTP server and send email programmatically.
+
+The implementation uses:
+-> Python: Programming language used to build the application.
+-> smtplib: Python's built in library for SMTP communication.
+-> Gmail SMTP Server: Handles outgoing email transmission.
+-> TLS: Provides encrypted communication.
+-> App Password: Used for authenticating the application with Gmail.
+
+1.2 Objectives
+
+1. Establish communication between a Python application and an SMTP server.
+2. Understand SMTP server configuration and connection establishment.
+3. Implementation secure communication using TLS encryption.
+4. Authenticate the sender using Gmail credentials.
+5. Send emails programmatically to specified recipients.
+6. Understand server responses and identify communication failure.
+7. Investigate network level and application level errors.
+8. Implement error handling and secure credential management.
+
+2. SMTP Architecture and Working
+
+2.1 What is SMTP?
+SMTP stands for Simple Mail Transfer Protocol.
+It is an application layer protocol that defines how emails are transmitted between clients and mail servers.
+SMTP follows a client server architecture.
+
+In out implementation:
+-> Python acts as the SMTP client.
+-> Gmail acts as the SMTP server.
+-> The recipient's email provider receives and processes the message.
+
+Python Application -> SMTP Client smtplib -> DNS Resolution -> TCP Connection: Port 587 -> SMTP Handshake: EHLO -> STARTTLS Encryption -> MAIL FROM -> RCPT TO -> DATA: Email Content -> SMTP Server Accepts Message -> Recipient Mail Server -> Recipient Inbox 
+
+3. Server Configuration
+
+3.1 SMTP Configuration Parameters
+
+SMTP Host - smtp.gmail.com 
+SMTP Port - 587
+Protocol - SMTP
+Transport Protocol - TCP
+Encryption - STARTTLS
+Authentication - App Password
+Python Library - smtplib
+
+3.2 Why port 587?
+Port 587 is commonly used for email submission.
+
+It initially establishes a TCP connection and then upgrades the communication to encrypted TLS using the STARTTLS command. Another commonly used SMTP port is 465, which uses implicit TLS from the beginning of the connection.
+
+
+3.3 Explanation of Configuration
+- smtplib.SMTP() establishes the SMTP connection.
+- ehlo() identifies the client and requests server capabilities.
+- starttls() upgrades the connection to encrypted communication.
+- login() authenticates the sender.
+- send_message() transmits the email.
+- The with statement ensures the SMTP connection is closed.
+
+
+4. DNS Resolution
+DNS - domain name system converts domain names into IP addresses. Before connecting to Gmail's SMTP server, the system must resolve smtp.gmail.com into IP address.
+
+4.1 Working
+1. Python requests a connection to smtp.gmail.com
+2. Operating system contact DNS resolver
+3. The resolver looks up the corresponding IP address
+4. The IP address is returned.
+5. The system uses that IP address to establish a connection.
+
+Command - nslookup smtp.gmail.com
+
+5. TCP Connection Establishment
+TCP - Transmission control Protocol establishes a reliable connection between the Python application and Gmail's SMTP server.
+Our application uses port 587. The TCP establishes connection through a three way handshake.
+
+5.1 Working
+1. Client sends SYN to initialize a connection
+2. Server responds with SYN ACK
+3. Client sends ACK
+4. TCP connection is established.
+
+Command - nc -vz smtp.gmail.com 587
+
+6. SMTP Handshake
+After establishing the TCP connection, the SMTP client and server exchange initial messages. The client introduces itself using EHLO command. 
+
+6.1 Working
+1. Server sends an initial greeting, usually with status code 220.
+2. Client sends EHLO
+3. Server responds with 250
+4. Server advertises supported SMTP extensions.
+
+7. TLS Encryption
+TLS - Transport Layer Security protects communication between the Python application and Gmail's SMTP server. Port 587 uses STARTTLS upgrade an initially unencrypted SMTP connection into an encrypted connection.
+
+8. Authentication
+Authenticates verifies whether the sender is authorized to use SMTP server. Gmail requires valid credentials to authenticate the sends. In our implementation, we use a Gmail App Password instead of normal Gmail Account password. 
+
+8.1 Working
+1. Python provides the sender's email address.
+2. Python provides the App Password.
+3. Gmail validates the credentials.
+4. Authentication succeeds or fails.
+
+9. Email Transmission
+After successful authentication, Python transmits the email to SMTP server. SMTP uses three important commands:
+MAIL FROM - specifies sender
+RCPT TO - specifies recipient
+DATA - transmits email content
+
+9.1 Working
+1. Sender address is provided.
+2. Recipient address is provided.
+3. Email subject and body are transmitted.
+4. Server processes the message
+5. Server returns a response.
+
+10. Server Response Codes
+SMTP servers return numerical status codes to indicate the result of each operation.
+Code	Meaning
+220	Service ready
+221	Service closing connection
+235	Authentication successful
+250	Requested action completed
+334	Authentication information requested
+354	Start sending email data
+421	Service unavailable
+450	Temporary mailbox failure
+535	Authentication failed
+550	Mailbox unavailable or request rejected
+

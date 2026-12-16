@@ -1,0 +1,33 @@
+Video 1
+1. PropRisk is a module used for handling proprietary risk related processes, particularly equity derivatives and arbitrage exposure. The process involves generating risk related reports and output files based on input data. 
+
+2. EOD - end of the day, BOD - beginning of the day
+The allocation process involves EOD/BOD processing and generating arbitrage exposure MIS reports. These reports help monitor and understand risk and allocation related information. 
+
+3. Python Automation
+Python is used to automate the existing manual process. 
+The automation involves: Reading input files, checking file paths and required columns, handling null or missing values, applying business logic, generating output files, triggering business notifications.
+
+4. Project Structure and Configuration
+The python project is divided into different modules and folders.
+Config - Contains configuration details, input files information and processing logic.
+Processor - Contains the main processing and business logic.
+Email - Defines what information and files to be included in emails.
+Common - Contains reusable functions and standard settings.
+Main.py - acts as an entry point that runs the required processes. 
+Environment variables are used to store configuration details such as database connections and email settings.
+
+5. Database Connectivity
+The automation connects to SQL server database using connection details such as server name, login credentials and database information. SQL queries are used to retrieve process related information, including process master and process request records. 
+
+6. File Generation and Email Automation
+After processing the input data, Python generates the required output files, such as Excel reports. The generated files are then sent through automated emails to the required users. This reduces manual work involved in preparing reports and disturbing them.
+
+7. Automation Hub and Deployment
+The python automation is deployed using automation hub. The process is first tested in UAT (User acceptance testing) environment before moved towards production. Users can manually trigger the process and review the generated output before providing sign off.
+
+8. Process Monitoring and Logs:
+Logs are maintained to track the execution of the automation
+They help identify: when a process started, finished, whether the execution was successful, what errors occurred.
+Database process status records can also help track execution results.
+

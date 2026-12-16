@@ -1,0 +1,384 @@
+
+
+/* =========================================
+   EMAIL TO EXCEL
+========================================= */
+
+.email-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.email-tool-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.email-tool-heading h2 {
+  margin: 0 0 8px;
+}
+
+.email-tool-heading .muted {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.email-status-panel,
+.email-last-checked {
+  background: #1a2b43;
+  border: 1px solid #293c57;
+  border-left: 4px solid #4385f5;
+  border-radius: 9px;
+  padding: 20px 24px;
+}
+
+.email-section-label {
+  color: #aabbd1;
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.email-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.email-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.email-status-running {
+  color: #4bd6a0;
+}
+
+.email-status-stopped {
+  color: #aabbd1;
+}
+
+.email-status-warning {
+  color: #f0b85a;
+}
+
+.email-helper {
+  margin: 9px 0 0;
+  font-size: 13px;
+}
+
+.email-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.email-stat-card {
+  background: #17263b;
+  border: 1px solid #293c57;
+  border-radius: 10px;
+  padding: 21px 23px;
+}
+
+.email-stat-card h2 {
+  font-size: 29px;
+  margin: 5px 0;
+  color: #f0f5ff;
+}
+
+.email-stat-card p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.email-last-checked p {
+  color: #d3deed;
+  margin: 0;
+  font-size: 16px;
+}
+
+.email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.email-action-button {
+  min-height: 48px;
+  padding: 0 21px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, border 0.2s ease,
+    transform 0.2s ease;
+}
+
+.email-action-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.email-primary {
+  background: #3979e8;
+  color: #ffffff;
+}
+
+.email-primary:hover:not(:disabled) {
+  background: #2868d5;
+}
+
+.email-secondary {
+  background: #243751;
+  color: #dce7f5;
+  border-color: #405674;
+}
+
+.email-secondary:hover:not(:disabled) {
+  background: #304762;
+}
+
+.email-action-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.email-loading {
+  color: #9fc0ff;
+  font-size: 14px;
+  margin: 0;
+}
+
+.email-message {
+  background: #1a2b43;
+  border: 1px solid #304b6d;
+  border-left: 4px solid #4385f5;
+  border-radius: 8px;
+  padding: 15px 19px;
+  color: #d4e1f3;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SOURCE CODE VIEWER
+========================================= */
+
+.code-viewer {
+  margin-top: 25px;
+  padding: 24px;
+  background: #111e30;
+  border: 1px solid #293c57;
+  border-radius: 12px;
+  color: #e5edf8;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.code-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.code-viewer-header h2 {
+  margin: 0 0 7px;
+  font-size: 22px;
+}
+
+.code-viewer-header p {
+  color: #91a4bd;
+  margin: 0;
+  font-size: 14px;
+}
+
+.code-close-button,
+.code-copy-button {
+  border: 1px solid #42618a;
+  border-radius: 7px;
+  padding: 10px 17px;
+  background: #243b5c;
+  color: #eaf2ff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.code-close-button:hover,
+.code-copy-button:hover:not(:disabled) {
+  background: #31517a;
+}
+
+.code-copy-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.code-files-section {
+  margin-bottom: 18px;
+}
+
+.code-files-section h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #cbd8e9;
+}
+
+.code-file-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.code-file-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 10px 13px;
+  border: 1px solid #344b68;
+  border-radius: 7px;
+  background: #192b42;
+  color: #bdcce0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow-wrap: anywhere;
+}
+
+.code-file-tab:hover {
+  background: #263e5d;
+  color: #ffffff;
+}
+
+.code-file-tab.active {
+  background: #2857a0;
+  border-color: #4385f5;
+  color: #ffffff;
+}
+
+.code-file-icon {
+  color: #8eb6ff;
+  font-size: 15px;
+}
+
+.code-content {
+  border: 1px solid #2d405a;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #0c1726;
+  min-width: 0;
+}
+
+.code-toolbar {
+  min-height: 48px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #192b42;
+  border-bottom: 1px solid #2d405a;
+}
+
+.code-filename {
+  color: #c7d6e9;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.code-filename span {
+  color: #8eb6ff;
+  margin-right: 8px;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 21px;
+  min-height: 250px;
+  max-height: 600px;
+  overflow: auto;
+  color: #d4e2f5;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.code-pre code {
+  font-family: inherit;
+}
+
+.code-error {
+  padding: 13px 16px;
+  margin-bottom: 15px;
+  background: #48252d;
+  border: 1px solid #793d49;
+  border-radius: 7px;
+  color: #ffc4ca;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .email-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .email-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .email-action-button {
+    width: 100%;
+  }
+
+  .email-tool-heading {
+    flex-direction: column;
+  }
+
+  .code-viewer {
+    padding: 16px;
+  }
+
+  .code-viewer-header {
+    align-items: flex-start;
+  }
+
+  .code-file-tabs {
+    flex-direction: column;
+  }
+
+  .code-file-tab {
+    width: 100%;
+  }
+
+  .code-toolbar {
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,100 @@
+Video 2
+1. Databricks:
+Databricks is a data platform used to collect, store, process and analyse data from different sources. In an organisation, different departments use different applications and databases. For example, client management, brokerage, finance and sales systems maintain their own data. Managing data separately makes it difficult to combine information and generate reports. Databricks helps bring this data together into one central platform where it can be processed and used for analysis. 
+
+2. Data Sources and Database Connections
+Organisations have multiple data sources, such as Oracle databases, brokerage systems, client management systems and other applications. Databricks connects to these sources and pulls the required data. To establish a connection, we generally need: 
+1. Source database name.
+2. Server address.
+3. Authentication details.
+4. Network and firewalls access.
+
+The required data is then extracted from the source systems and brought into Databricks.
+
+3. Landing Zone and Data Ingestion:
+A landing zone is the initial storage location where incoming data is received before further processing. Data can come from different formats, such as JSON, text files and database records. After ingestion, the data is stored in the Bronze layer for further processing.
+
+4. Medallion Architecture - Bronze, Silver, Gold
+Databricks follows a data organization approach called Medallion Architecture. It has three main layers.
+
+Bronze layer - Raw Data
+Stores data received from source systems.
+Maintains historical data and previous versions. 
+Keeps the original records available for future reference.
+Acts as the starting point for data processing.
+
+Silver Layer - Cleaned Data
+Data is cleaned and organized.
+Duplicate and incorrect records are handled.
+Client information and historical records are maintained
+Data can be categorized based on occupation description, customer categories etc.
+
+Gold Layer - Aggregated Data
+
+Contains processed and business ready data.
+Stores aggregated information such as client wise, server wise data
+Used to calculate KPIs (Key Performance Indicators)
+Helps analyse customer churn and business performance. 
+
+5. Data Security and PII Masking
+PII stands for Personally Identifiable Information.
+It includes sensitive information such as client names, phone numbers, email addresses and identification details.
+The organisation uses data protection policies and masking to ensure that sensitive information is not visible to everyone. 
+For example, employees who only need transaction information may not need access to the client's personal details.
+
+6. Data Jobs and Pipelines
+A data pipeline is a sequence of steps used to move and process data from one system to another. Instead of performing these operations manually, pipelines can be scheduled to run automatically. A Job is created to execute specific tasks. These may include: 
+Fetching data from source database.
+Loading data into Bronze layer.
+Cleaning and validating data
+Updating Silver and Gold tables.
+Scheduling helps ensure that data is refreshed regularly.
+
+7. Change Data Capture (CDC)
+It is used to identify changes made to records in source database. 
+The changes can include - insert - add new record, update - modify existing record, delete - remove a record.
+Instead of processing the entire database every time, CDC helps capture and process only the changes. Historical records and effective dates can also be maintained to track how information changes over time. 
+
+8. Data Transformation and Denormalization
+Data transformation means converting raw data into useful organised format. 
+Denormalization means combining or restructuring data so that it is easier and faster to use for reporting and analysis. Only the required information is kept In reporting datasets to make useful queries more efficient 
+
+9. Data Lineage and Meta data
+Data Lineage - tracks the journey of data from its original source to its final destination. Example - bronze -> silver -> gold
+It helps understand where data came from and what transformations were performed on it.
+Meta data - means information about data. It includes details such as table names, column names, data types, descriptions and source information.
+It helps users understand and manage the available datasets.
+
+10. Catalog and Data organisation
+A catalog helps organise and manage databases, schemas, and tables. Different business datasets can be organised into categories such as: Dealer, Client, Campaign, Finance, Funds, Income, IPO, Leads etc.
+Different tables may have different refresh frequencies depending on business requirements.  
+
+11. CICD and Deployment
+CICD stands for continuous integration and continuous delivery/deployment.
+It helps automate the process of testing and deploying changes. 
+A typical workflow involves:
+1. Making changes in the development environment. 
+2. Testing the changes
+3. Deploying the tested pipelines into production workspace. 
+This helps reduce errors and ensures that untested changes are not directly deployed into production environment. 
+
+12. Business Reporting and KPIs.
+The final processes data in Gold layer is used for business analysis and reporting. Example: Client wise reports, server wise performance, transaction analysis, customer churn etc.
+This helps different departments understand business performance and make better decisions.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
