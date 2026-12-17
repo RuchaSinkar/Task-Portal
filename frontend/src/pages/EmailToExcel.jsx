@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import PageHeader from "../components/PageHeader";
 import "../components/EmailCodeViewer.css";
 import API_BASE_URL from "../services/api";
-
+import CodeViewer from "../components/CodeViewer";
 const API = `${API_BASE_URL}/api`;
 
 export default function EmailToExcel() {
@@ -13,6 +13,7 @@ export default function EmailToExcel() {
   const [newEmails, setNewEmails] = useState(0);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showCode, setShowCode] = useState(false);
 
   async function loadStatus() {
     try {
@@ -193,6 +194,27 @@ export default function EmailToExcel() {
           </div>
         )}
       </div>
+      <div className="panel">
+              <h3>Implementation</h3>
+              <p className="muted">
+                  Want to understand how File Search works internally?
+              </p>
+      
+              <button
+                  className="primary-button"
+                  onClick={() => setShowCode(!showCode)}
+              >
+                  {showCode ? "Hide Code" : "View Code"}
+              </button>
+      
+              {showCode && (
+                  <CodeViewer
+                  taskId="email"
+                  onClose={() => setShowCode(false)}
+                  />
+              )}
+              </div>
+      
     </>
   );
 }

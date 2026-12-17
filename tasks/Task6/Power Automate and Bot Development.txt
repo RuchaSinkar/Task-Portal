@@ -1,0 +1,322 @@
+Power Automate and Bot Development
+
+Learn Microsoft Power Automate, build desktop and cloud automations, develop conversational bots, and connect bots with automated workflows.
+
+1. Power Automate
+
+Microsoft Power Automate is a low-code automation platform that helps automate repetitive tasks.
+
+Instead of manually performing the same steps every day, we can create a workflow that performs those steps automatically.
+
+Examples
+
+- Automatically save email attachments.
+- Read emails and extract information.
+- Enter data into Excel.
+- Move files between folders.
+- Send automatic notifications.
+- Open applications and perform repetitive actions.
+- Create support tickets.
+- Connect applications using APIs.
+
+2. Terms
+
+2.1 Flow - A sequence of automated steps. 
+2.2 Trigger - An event that starts a flow. 
+2.3 Action - A task performed by the flow.
+2.4 Connector - A connection to another application or service. 
+2.5 Condition - A rule that decides what happens next. 
+2.6 Variable - A place to temporarily store information. 
+2.7 Dynamic content - Information received from an earlier step and used in a later step. 
+
+3. Working
+
+Example:
+
+1. A new email arrives.
+2. Power Automate detects the email.
+3. It checks whether the email has an attachment.
+4. It downloads the attachment.
+5. It saves the attachment into a folder.
+
+This entire process can happen automatically.
+
+4. Types of Power Automate
+Power Automate has two main automation experiences that we will learn.
+
+4.1. Power Automate Desktop
+Power Automate Desktop is used to automate tasks performed on a computer.
+
+It can interact with:
+- Desktop applications.
+- Web browsers.
+- Files and folders.
+- Excel.
+- Windows applications.
+- Mouse and keyboard actions.
+
+This is also called Robotic Process Automation (RPA).
+
+Example
+Suppose we have 100 PDF files and need to rename them.
+Instead of opening each file and renaming it manually, a desktop flow can:
+1. Open a folder.
+2. Read the file names.
+3. Apply a naming format.
+4. Rename each file.
+5. Repeat until all files are processed.
+
+4.2. Power Automate Cloud Flows
+Cloud flows automate tasks between online applications and services.
+Examples:
+- Outlook
+- Excel Online
+- SharePoint
+- Microsoft Teams
+- OneDrive
+- APIs and databases
+
+Cloud flows can run automatically without requiring someone to manually open the flow each time.
+
+Three types of cloud flows
+1. Automated Cloud Flow - Starts when an event occurs.
+Example: When a new email arrives, send a notification.
+
+2. Instant Cloud Flow - Starts when a user manually clicks a button.
+Example: Click a button to generate a daily report.
+
+3. Scheduled Cloud Flow - Runs at a specific time or repeatedly.
+Example: Every day at 9 AM, send a report by email.
+
+5. Creating First Cloud Flow - 
+
+1. Open Power Automate
+Visit: https://make.powerautomate.com
+Sign in using your Microsoft account.
+
+2. Open the Create section
+From the left navigation menu, select Create.
+
+3. Choose the flow type
+
+You will find options such as:
+- Automated cloud flow.
+- Instant cloud flow.
+- Scheduled cloud flow.
+
+4. Enter the flow name
+Email Attachment Automation
+
+5. Select a trigger
+When a new email arrives (V3)
+Select the appropriate Outlook connector and create the flow.
+
+6. Configure the trigger
+Select the mailbox and configure the required options.
+For example:
+- Folder: Inbox.
+- Only emails with attachments: Yes.
+
+7. Add an action
+Select New Step.
+Search for: Apply to each
+Use the attachments returned by the email trigger.
+Inside the loop, add the action to create a file in OneDrive.
+Configure:
+- Folder path.
+- File name.
+- File content.
+Use the dynamic content provided by the email trigger.
+
+8. Save the flow
+Select Save.
+
+9. Test the flow
+1. Send an email with an attachment.
+2. Wait for the trigger.
+3. Open the flow's run history.
+4. Check whether the attachment was saved successfully.
+
+Result
+Whenever an email containing an attachment arrives, the attachment is automatically saved to OneDrive.
+
+6. Important Cloud Flow Concepts
+
+6.1. Triggers
+Events that start an automation.
+Examples:
+- New email received.
+- New file created.
+- New form response submitted.
+- Button clicked.
+- Scheduled time reached.
+
+6.2. Actions
+Tasks performed after the trigger.
+Examples:
+- Send an email.
+- Create a file.
+- Update Excel.
+- Add a row to a table.
+- Send a Teams message.
+
+6.3. Dynamic Content
+Allows us to reuse information from previous steps.
+Example:
+The email trigger provides the sender's email address.
+We can use that information in a later action to send a response.
+
+6.4. Conditions
+Used to make decisions.
+Example:
+If the email subject contains "Urgent":
+- Send a priority notification.
+Otherwise:
+- Continue normal processing.
+
+6.5. Apply to Each
+Processes multiple items one by one.
+Example:
+An email has five attachments. Apply to Each processes all five attachments.
+
+6.6. Expressions
+Expressions help manipulate data.
+Examples:
+- Convert text to lowercase.
+- Extract part of a string.
+- Format dates.
+- Compare values.
+- Perform calculations.
+
+6.7. Run History
+Displays previous executions of a flow.
+It helps identify:
+- Successful executions.
+- Failed executions.
+- Errors.
+- Execution duration.
+
+7. Introduction to Bot Development
+
+A bot is a software application that communicates with users and performs tasks automatically.
+Bots can:
+- Answer questions.
+- Collect information.
+- Provide instructions.
+- Search databases.
+- Create tickets.
+- Send notifications.
+- Trigger automation workflows.
+
+8. Types of bots
+
+8.1. Rule-based Bot
+Works using predefined questions, answers and conditions.
+Example:
+User: I need technical support.
+Bot: Select your issue:
+- Internet problem.
+- Software problem.
+- Hardware problem.
+
+8.2. AI-powered Bot
+Uses AI to understand natural language and respond to different questions.
+Example:
+User: My laptop connects to Wi-Fi but the internet is not working.
+The bot understands the problem and provides relevant troubleshooting guidance.
+
+8.3. Task-oriented Bot
+Performs actions rather than only answering questions.
+Example:
+A bot that creates an IT support ticket and returns the ticket number.
+
+9. Microsoft Copilot Studio
+Microsoft Copilot Studio is Microsoft's platform for building conversational agents and bots.
+It allows us to create bots without writing an entire application from scratch.
+Official website: https://copilotstudio.microsoft.com/
+
+10. Important components
+
+10.1. Agent
+The main bot that communicates with users.
+
+10.2. Topics
+Topics define what the bot should do for a particular type of request.
+Example:
+- Greeting.
+- Raise a complaint.
+- Check ticket status.
+- Reset password.
+
+10.3. Trigger Phrases
+Words or sentences that help identify what the user wants.
+Example:
+Topic: Raise a Ticket
+Trigger phrases:
+- I have a problem.
+- Create a support ticket.
+- I need technical help.
+- Report an issue.
+
+10.4. Nodes
+Nodes represent individual steps in a conversation.
+Examples:
+- Message node.
+- Question node.
+- Condition node.
+- Action/tool node.
+
+10.5. Variables
+Store information provided by users.
+Example:
+IssueType = Network
+
+10.6. Knowledge Sources
+Provide information that the bot can use to answer questions.
+Examples:
+- Documents.
+- Websites.
+- SharePoint content.
+- Other supported knowledge sources.
+
+10.7. Tools
+Allow the bot to perform external actions, such as calling a Power Automate flow.
+
+11. Creating Bot
+
+Simple Personal Assistant Bot
+Build a chatbot that interacts with users, answers questions and performs a few simple automated tasks.
+
+The bot will have five basic features:
+1. Greeting: Respond when someone says hello.
+2. FAQ: Answer predefined questions.
+3. To-do Manager: Add and display tasks.
+4. Reminder: Collect a task and reminder date.
+5. Help: Explain what the bot can do.
+
+12. Steps to create it
+1. Open Microsoft Copilot Studio.
+2. Sign in.
+3. Select New agent.
+4. Name it Personal Assistant Bot.
+5. Add instructions explaining its purpose.
+6. Create a Greeting topic.
+7. Create a FAQ topic.
+8. Create an Add Task topic.
+9. Create a Show Tasks topic.
+10. Test the bot using the built-in test chat.
+
+13. Important Things to Remember
+
+- Always save your flows before testing.
+- Test with sample data first.
+- Use meaningful flow and variable names.
+- Avoid hardcoding sensitive information.
+- Never store passwords directly in plain text.
+- Check run history when a flow fails.
+- Add error-handling steps.
+- Use conditions to prevent incorrect actions.
+- Check connector permissions before connecting accounts.
+- Do not assume every connector or feature is free.
+- Check the licensing requirements before deploying an automation.
+- Desktop flows that interact with the computer may require an active user session or additional licensing, depending on the execution mode.

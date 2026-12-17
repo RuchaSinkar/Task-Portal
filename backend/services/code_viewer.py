@@ -13,6 +13,7 @@ TASK_DIRECTORIES = {
     "pdf": TASKS_DIR / "Task5",
     "smtp": TASKS_DIR / "Task3",
     "databricks": TASKS_DIR / "Task4",
+    "powerautomateandbot": TASKS_DIR / "Task6",
 }
 
 ALLOWED_EXTENSIONS = {".py", ".txt", ".md"}

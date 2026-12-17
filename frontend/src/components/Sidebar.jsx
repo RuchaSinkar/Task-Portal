@@ -1,3 +1,5 @@
+import { Workflow } from "lucide-react";
+
 const menuItems = [
   { id: "dashboard", icon: "⌂", label: "Dashboard" },
   { id: "files", icon: "▤", label: "File Search" },
@@ -5,6 +7,7 @@ const menuItems = [
   { id: "pdf", icon: "▧", label: "PDF to Excel" },
   { id: "smtp", icon: "⚙", label: "SMTP Guide" },
   { id: "databricks", icon: "▥", label: "Databricks & Risk" },
+  { id: "powerautomateandbot", icon: <Workflow size={20} />, label: "Power Automate & Bots" },
 ];
 
 export default function Sidebar({ activePage, setActivePage }) {

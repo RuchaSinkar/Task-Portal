@@ -7,6 +7,7 @@ import EmailToExcel from "./pages/EmailToExcel";
 import PDFToExcel from "./pages/PDFToExcel";
 import SMTPGuide from "./pages/SMTPGuide";
 import DatabricksRisk from "./pages/DatabricksRisk";
+import PowerAutomateAndBot from "./pages/PowerAutomateAndBot";
 
 import "./App.css";
 
@@ -17,6 +18,8 @@ const pageTitles = {
   pdf: "PDF to Excel",
   smtp: "SMTP Guide",
   databricks: "Databricks & Risk",
+  powerautomateandbot: "Power Automate & Bot Developmemt",
+
 };
 
 export default function App() {
@@ -29,6 +32,7 @@ export default function App() {
     pdf: <PDFToExcel />,
     smtp: <SMTPGuide />,
     databricks: <DatabricksRisk />,
+    powerautomateandbot:<PowerAutomateAndBot/>,
   };
 
   return (
