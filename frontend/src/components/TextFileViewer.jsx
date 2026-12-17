@@ -10,11 +10,15 @@ const documentDetails = {
     subtitle:
       "Overview of the PropRisk allocation process, Python automation workflow, database connectivity, report generation, deployment, and process monitoring."
   },
-
   "Video 2 - learning.txt": {
     title: "Databricks",
     subtitle:
-      "Introduction to Databricks and the related concepts covered in the learning material."
+      "Introduction to Databricks and related learning concepts."
+  },
+  "SMTP Configuration.txt": {
+    title: "SMTP Configuration",
+    subtitle:
+      "Reference guide for configuring email communication using SMTP."
   }
 };
 
@@ -26,10 +30,16 @@ export default function TextFileViewer({ taskId }) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    async function loadFiles() {
-      try {
-        setError("");
+    let active = true;
 
+    async function loadFiles() {
+      setLoading(true);
+      setError("");
+      setFiles([]);
+      setSelectedFile("");
+      setContent("");
+
+      try {
         const response = await fetch(`${API}/${taskId}/files`);
         const data = await response.json();
 
@@ -37,14 +47,22 @@ export default function TextFileViewer({ taskId }) {
           throw new Error(data.detail || "Unable to load files.");
         }
 
-        setFiles(data.files || []);
-        setSelectedFile(data.files?.[0]?.path || "");
+        if (active) {
+          setFiles(data.files || []);
+          setSelectedFile(data.files?.[0]?.path || "");
+        }
       } catch (err) {
-        setError(err.message);
+        if (active) setError(err.message);
+      } finally {
+        if (active) setLoading(false);
       }
     }
 
     loadFiles();
+
+    return () => {
+      active = false;
+    };
   }, [taskId]);
 
   useEffect(() => {
@@ -53,9 +71,12 @@ export default function TextFileViewer({ taskId }) {
       return;
     }
 
+    let active = true;
+
     async function loadContent() {
       setLoading(true);
       setError("");
+      setContent("");
 
       try {
         const response = await fetch(
@@ -68,18 +89,23 @@ export default function TextFileViewer({ taskId }) {
           throw new Error(data.detail || "Unable to read this file.");
         }
 
-        setContent(data.content);
+        if (active) setContent(data.content);
       } catch (err) {
-        setError(err.message);
+        if (active) setError(err.message);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
 
     loadContent();
+
+    return () => {
+      active = false;
+    };
   }, [taskId, selectedFile]);
 
   const selectedName = selectedFile.split(/[\\/]/).pop();
+
   const details = documentDetails[selectedName] || {
     title: selectedName || "Learning Document",
     subtitle: "Reference notes and learning material."
@@ -91,11 +117,12 @@ export default function TextFileViewer({ taskId }) {
 
       <div className="text-file-layout">
         <div className="text-file-list">
-          <h4>Learning Materials</h4>
+          <h4>Available Documents</h4>
 
           {files.map((file) => (
             <button
               key={file.path}
+              type="button"
               className={selectedFile === file.path ? "selected" : ""}
               onClick={() => setSelectedFile(file.path)}
             >
@@ -103,9 +130,11 @@ export default function TextFileViewer({ taskId }) {
             </button>
           ))}
 
-          {!files.length && !error && (
+          {!files.length && !error && !loading && (
             <p className="muted">No text files found.</p>
           )}
+
+          {loading && !files.length && <p>Loading files...</p>}
         </div>
 
         <div className="text-file-content">
@@ -124,6 +153,10 @@ export default function TextFileViewer({ taskId }) {
                 {loading ? "Loading file..." : content}
               </pre>
             </>
+          )}
+
+          {!selectedFile && !loading && !error && (
+            <p>Select a document to view its contents.</p>
           )}
         </div>
       </div>
